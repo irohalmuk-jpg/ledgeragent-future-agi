@@ -1,0 +1,9 @@
+.venv/
+.venv-alk/
+__pycache__/
+*.pyc
+.env
+# Local submission notes (contain personal account details, not for the public repo)
+NOTES.md
+SUBMISSION-PACKET.md
+SUBMIT-FIELDS.md
