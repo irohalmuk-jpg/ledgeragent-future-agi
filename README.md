@@ -2,6 +2,14 @@
 
 Future AGI Hacks entry (team **IndexLedger**).
 
+**Track 3 — Beat our agent / Future AGI evals.** LedgerAgent is built to be
+measured by Future AGI evaluations, including hidden groundedness tests:
+its deterministic evidence gate answers only with sourced numbers and
+abstains on unsourced ones, and the same behaviour was verified on the
+Future AGI platform (groundedness **3/3 passed**, dataset in
+`eval-dataset.csv`, rerunnable via `run_platform_eval.py`). It does not
+use Omega, Omega Memory, TrajectDB, or an RL environment.
+
 **Problem:** AI agents hallucinate numbers. In production a wrong number —
 a price, a dose, a balance, a deadline — is a safety failure, not a typo.
 Prompting "please be accurate" is not a control.
