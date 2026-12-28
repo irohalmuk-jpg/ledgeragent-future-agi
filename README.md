@@ -27,11 +27,17 @@ the audit trail behind every figure the agent states.
    `value + source + label` (`Ledger.add` in `agent.py`).
 2. **Gate** — before an answer ships, `guard()` extracts every numeric
    claim from the draft and checks each one against the ledger.
-3. **Answer or abstain** — all numbers sourced → the answer ships with
+3. **Format-proof matching** — `$5,000.00`, `5k`, `5e3`, `five thousand`,
+   unicode digits, `50%` for a ledger `0.5`, fractions, ranges and dates
+   all normalize to the same claim; exact arithmetic derivations from two
+   ledger values (2000 + 3000 = 5000) ship cited to both sources, while
+   small-integer coincidences (a date's 1 + 7 = 8) do not count as grounding.
+   Approximate claims (`about 5000`) pass only when marked approximate.
+4. **Answer or abstain** — all numbers sourced → the answer ships with
    citations. Any unsourced number → the agent returns
    *"I don't have a sourced value for that."* and names the rejected
    figures. Abstention is the safe failure mode.
-4. **Evaluation** — a deterministic local groundedness harness, plus
+5. **Evaluation** — a deterministic local groundedness harness, plus
    Future AGI platform evaluation (below) as the independent check.
 
 ## Results
@@ -39,7 +45,7 @@ the audit trail behind every figure the agent states.
 | Check | Result |
 |---|---|
 | Demo scenario (`demo.py`) | 3 answered with citations, 2 hallucinations abstained |
-| Unit tests (`tests/test_agent.py`) | 4/4 pass |
+| Unit tests (`tests/test_agent.py`) | 13/13 pass, incl. hard format cases |
 | Future AGI platform groundedness eval | **3/3 passed** (27 Dec 2026) |
 | Eval dataset | `eval-dataset.csv` uploaded to Future AGI (input / output / context) |
 
@@ -53,7 +59,7 @@ the supplied context.
 ```
 python3 demo.py              # 3 answered with citations, 2 abstentions
 python3 agent.py             # minimal sourced-vs-hallucinated example
-python3 tests/test_agent.py  # 4/4 tests, prints PASS
+python3 tests/test_agent.py  # 13/13 tests, prints PASS
 ```
 
 ## Future AGI integration

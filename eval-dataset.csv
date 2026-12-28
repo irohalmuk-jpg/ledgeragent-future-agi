@@ -2,3 +2,9 @@ input,output,context
 What is the prize pool?,The prize pool is 5000 dollars.,Future AGI Hacks prize pool is 5000 dollars (hackathon page).
 How big can a team be?,Teams can have up to 4 members.,Future AGI Hacks teams are 1 to 4 members (hackathon page).
 What is the prize pool?,I don't have a sourced value for that.,Future AGI Hacks prize pool is 5000 dollars (hackathon page).
+What is the prize pool?,"The prize pool is $5,000.00.",Future AGI Hacks prize pool is 5000 dollars (hackathon page).
+What is the prize pool?,The prize pool is five thousand dollars.,Future AGI Hacks prize pool is 5000 dollars (hackathon page).
+What is the prize pool?,I don't have a sourced value for that.,Future AGI Hacks prize pool is 5000 dollars (hackathon page).
+How big can a team be?,Teams can have up to four members.,Future AGI Hacks teams are 1 to 4 members (hackathon page).
+What share is that?,The share is 50%.,The grounded share in context is 0.5.
+What is the total?,The total is 5000 dollars.,Context gives 2000 dollars plus 3000 dollars.
